@@ -1,6 +1,16 @@
 name: WoW 300 Pages
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        description: Сервер GitHub для публикации
+        default: ubuntu-slim
+        options:
+          - ubuntu-slim
+          - ubuntu-24.04-arm
+          - ubuntu-latest
+          - macos-latest
   push:
     branches: [main]
     paths: [index.html, .github/workflows/static.yml]
@@ -11,12 +21,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: wow-300-pages
+  group: wow-300-pages-${{ inputs.runner || 'ubuntu-slim' }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ inputs.runner || 'ubuntu-slim' }}
     timeout-minutes: 10
     environment:
       name: github-pages
