@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профессии 1–300 · WoW Forever · Орда</title>
+<meta name="description" content="Пять маршрутов для Орды. Покупки, учителя и рецепты для прокачки профессий в WoW Forever.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:#213645;background:#eef2f3;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ink:#112836;--sea:#096d65;--pale:#e2f4ee;--line:#dde5e8;--muted:#526978;--gold:#ffcc72}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d98435;outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}svg{vertical-align:middle;flex-shrink:0}h1,h2,h3,p{margin:0}
+.wrap{max-width:1280px;width:94%;margin:auto}
+header{background:#102634;color:white;position:relative;overflow:hidden;border-bottom:3px solid #d9a660}
+header .wrap{position:relative}.ridge{position:absolute;inset:0;width:100%;height:100%;opacity:.48;pointer-events:none}
+.top,.row,.heading,.overview,.buyTitle,.tools,.board,footer,.tab,.tick,.where,.controls,.track{display:flex;align-items:center}
+.top{padding:21px 0;justify-content:space-between}
+.brand{font:bold 23px/1 Georgia,serif;color:#ffe1a3;display:flex;align-items:center;gap:12px}
+.brand small{font:600 13px/1.25 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#c5d6de;padding:5px 0 5px 17px;border-left:1px solid #52707e;margin-left:4px}
+.server{display:flex;gap:10px;align-items:center;color:#e0e9ed;font-size:14px}.server b{color:#ffcb86}.server small{font-size:13px;border-left:1px solid #547485;padding-left:12px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab{padding:12px 10px 13px;text-align:left;gap:11px;background:#1f3a4b;border:1px solid #3c5768;border-bottom:0;border-radius:12px 12px 0 0;transition:.16s}
+.tab:hover{background:#2b4a5d}.tab.on{background:#ffdf9c;color:#272613;border-color:#ffc566}.tab svg{width:46px;height:46px}.tab b{font-size:15px;display:block}.tab span{line-height:1.28}.tab small{display:block;color:#aac0cd;font-size:12px;margin-top:3px}.tab.on small{color:#675228}
+.overview{justify-content:space-between;gap:18px;padding:24px 0 20px}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.9px;color:var(--ink)}h1 span{font-size:.77em;color:#6b808d;margin-left:6px;white-space:nowrap;letter-spacing:-.3px}.sub{color:var(--muted);margin-top:5px;font-size:14px}.sub b{color:#77510f}.money{color:#a76b14;font-weight:700}
+.tools{gap:9px;justify-content:flex-end;flex-wrap:wrap}.outline,.primary,.mutebtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:14px;border:1px solid #c9d6db;border-radius:9px;padding:10px 14px;background:white}
+.primary{background:var(--sea);color:white;border-color:var(--sea)}.primary:hover{background:#04564f}.outline:hover{background:#f3fafa;border-color:#8ba3ad}
+.board{gap:20px;align-items:flex-start}.route{flex:1;min-width:0}
+.box,details.info,dialog{background:white;border:1px solid #d9e3e7;box-shadow:0 2px 4px #0e324207;border-radius:15px}
+.pace{padding:17px 20px 14px;margin-bottom:16px}.heading{justify-content:space-between;gap:8px}
+h2{font-size:19px;letter-spacing:-.3px}
+.mini{font-size:13px;color:var(--muted)}.track{margin:12px 0 6px;gap:6px}.track button{flex:1;padding:8px 3px;border-radius:7px;background:#f0f4f6;color:#4f6472;font-size:14px;font-weight:650;border:1px solid transparent}
+.track button.current{background:#ddf3ee;color:#06655d;border-color:#98cbbd}.track button:hover{border-color:#6fa598}.track button.done{color:#126657;background:#ebf6f1}
+.progress{background:#e5ecee;height:5px;border-radius:10px;margin-top:13px;overflow:hidden}.progress i{display:block;height:100%;background:#1b9482;border-radius:10px}
+.trainer{border-radius:14px;overflow:hidden;margin-bottom:18px}.where{padding:16px 19px;background:#1c394b;color:#fff;gap:13px}.where .pin{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:#314e5b;color:#ffcf80}.where small{display:block;color:#f8cc85;text-transform:uppercase;letter-spacing:1.1px;font-size:11px;font-weight:750;margin-bottom:3px}
+.where h3{font-size:17px;line-height:1.25}.where .coord{margin-left:auto;border:1px solid #57717e;color:#ffe4ae;display:flex;align-items:center;gap:8px;font-size:15px;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;border-radius:8px;padding:8px 11px}.where .coord:hover{background:#2b4959}
+.entry{border-top:1px solid #e1e9ed;background:#fff;position:relative}.entry.now{background:#f4fbf9;box-shadow:inset 4px 0 var(--sea)}
+.entry.finished{background:#f8fafb}.entry.finished .name,.entry.finished .stepnum{color:#657d88}
+.row{gap:12px;padding:0 17px 0 19px}.tick{border:1.7px solid #aebfc6;border-radius:7px;flex-shrink:0;width:23px;height:23px;justify-content:center;color:white;background:white}.tick:hover{border-color:var(--sea)}.checked{background:var(--sea);border-color:var(--sea)}.stepnum{font-size:12px;font-weight:700;color:#667f8b;font-variant-numeric:tabular-nums}
+.step{flex:1;display:flex;align-items:center;text-align:left;gap:11px;padding:16px 0;min-width:0}.name{font-size:16px;flex:1;line-height:1.3;font-weight:650;overflow-wrap:anywhere;letter-spacing:-.12px}.now .name{color:#075f59}
+.target{font-size:13px;background:#e4f3ed;color:#0c6459;padding:5px 10px;border-radius:7px;white-space:nowrap;font-weight:700}.fixed{color:#425778;background:#eaf0fa}.rank{color:#86500a;background:#fff0d6}
+.chev{color:#647e8c;transition:transform .16s}.expanded .chev{transform:rotate(180deg)}.details{padding:0 47px 18px 83px}.details p{margin-bottom:9px;line-height:1.5}.details .how{font-size:15px;color:#243f4e}.note{border-left:3px solid #d79b3f;color:#71501a;padding:6px 11px;margin:9px 0;background:#fff6e5;border-radius:0 5px 5px 0;font-size:14px}
+.materials{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}.material{padding:5px 9px;border-radius:6px;background:#eaf0f3;font-size:13px;color:#354d5e}.material b{font-variant-numeric:tabular-nums}.material.kept{background:#fef0d3;color:#7e5113}
+.controls{margin-top:14px;gap:15px;flex-wrap:wrap}.controls .primary{padding:8px 15px}.mutebtn{background:none;border:none;color:#376476;padding:5px 0;font-weight:600}.mutebtn:hover{text-decoration:underline}
+.milestone{padding:9px 16px 9px 82px;background:#fff6e8;color:#825811;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border-top:1px solid #f6e5c4}
+aside{width:32.5%;min-width:347px;position:sticky;top:14px}.shopping{overflow:hidden}.shophead{padding:17px 18px 13px}.buyTitle{gap:9px}.buyTitle svg{color:#87632d}
+.switch{display:flex;gap:4px;border-radius:9px;background:#eaf0f3;margin:14px 0 11px;padding:4px}.switch button{flex:1;font-size:13px;font-weight:650;color:#516976;padding:7px 3px;border-radius:6px}.switch .on{background:#fff;box-shadow:0 1px 5px #0c303716;color:#0a665f}
+.scope{color:#4b6675;font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.list{overflow:auto;max-height:calc(100vh - 327px);min-height:145px;scrollbar-width:thin;padding:0 17px 10px}.list h3{display:flex;align-items:center;justify-content:space-between;background:#eff4f6;color:#395766;padding:7px 10px;border-radius:6px;font-size:13px;margin:6px 0 3px}
+.buy{padding:9px 3px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf1f3}.buy .tick{width:18px;height:18px;border-radius:5px}.buy .item{flex:1;text-align:left;line-height:1.27;font-size:14px}.buy .item:hover{color:var(--sea);text-decoration:underline}.buy.strike .item{text-decoration:line-through;color:#687b85}.buy b{font-size:14px;font-variant-numeric:tabular-nums}.buy .tiny{color:#6b8491}.shopfoot{padding:13px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:11px;align-items:center}
+.info{padding:13px 17px;margin-top:12px;font-size:14px;color:#475f6e}.info summary{font-weight:bold;cursor:pointer;color:#274450}.info p{margin-top:9px}
+footer{justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:18px 0 38px}footer a{margin-right:12px;display:inline-block}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 20px;border-radius:10px;z-index:6;box-shadow:0 3px 12px #1127372b;max-width:94vw;pointer-events:none}
+dialog{max-width:min(440px,93%);padding:24px;color:var(--ink)}dialog::backdrop{background:#0d2435a3}dialog p{margin:12px 0 18px}dialog input{width:100%;padding:10px;border:1px solid #a7bcc3;border-radius:7px;font-size:17px}
+.mobile,.closebuy{display:none}.finish{text-align:center;background:#e0f3ea;color:var(--sea);padding:18px;margin-bottom:13px;border-radius:10px}
+@media(max-width:1090px){.wrap{width:96%}.tab{gap:7px}.tab svg{width:33px;height:33px}.tab b{font-size:14px}.board{gap:12px}.details{padding-right:20px;padding-left:52px}.stepnum{display:none}.name{font-size:15px}.row{gap:9px;padding:0 12px}.milestone{padding-left:46px}}
+@media(max-width:940px){.wrap{max-width:780px}.tab{flex-direction:column;text-align:center;padding:9px 2px}.tab b{font-size:13px}.tab svg{width:40px;height:40px}.board{display:block}.mobile{display:inline-flex}aside{display:none;width:100%;min-width:0}.showbuy aside{position:fixed;z-index:4;display:block;inset:0;background:#10263491;padding:4vh max(12px,calc((100vw - 460px)/2));overflow:auto}.showbuy{overflow:hidden}.closebuy{display:block}.showbuy .info{display:none}.list{max-height:calc(90dvh - 218px)}.overview{flex-wrap:wrap;gap:13px}.tools{justify-content:flex-start}.stepnum{display:block}.details{padding-left:65px}.name{font-size:16px}}
+@media(max-width:650px){.wrap{width:94%}.brand{font-size:20px;gap:6px}.brand small,.server small,.tab b.full,.desk{display:none}.server{font-size:12px;gap:5px}.top{padding:14px 0}.tabs{gap:3px}.tab{gap:3px;border-radius:8px 8px 0 0}.tab b{font-size:11.5px}.tab small{font-size:10px}.tab svg{width:36px;height:36px}.tab span{width:100%}.tab .brief{display:block}.overview{padding:17px 0 12px;gap:10px}h1{font-size:25px}h1 span{font-size:19px}.sub{font-size:12px}.tools{gap:6px;width:100%}.outline,.primary{font-size:13px;padding:9px;gap:6px}.pace{padding:12px;margin-bottom:12px}h2{font-size:17px}.track button{font-size:12px;padding:8px 0}.track{gap:4px}.where{padding:13px 12px;gap:8px}.where h3{font-size:15px}.where small{font-size:10px;letter-spacing:.6px}.where .pin{width:30px;height:34px}.where .coord{font-size:13px;padding:7px;gap:4px}.row{gap:8px}.tick{width:21px;height:21px}.step{gap:5px;padding:14px 0}.name{font-size:14px}.target{font-size:11.5px;padding:5px 7px}.stepnum{display:none}.details{padding:0 13px 16px 41px}.details .how,.details p{font-size:14px}.chev{width:15px}.milestone{padding-left:15px;font-size:12px}.material{font-size:12px}.controls{gap:9px}.mini{font-size:12px}.shophead{padding:14px 14px 8px}.tools .outline:nth-child(2){margin-right:auto}.mobile{padding:9px 12px}.buy{padding:11px 3px}.buy .tick{width:21px;height:21px}}
+@media(min-width:651px){.brief{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.pic{width:29px;height:29px;flex-shrink:0;display:block}
+.buy{gap:9px;padding:8px 2px}.buy .pic{width:26px;height:26px}.buy .item{font-size:15px}.buy b{font-size:15px}.strike .pic{opacity:.5}
+.list{max-height:calc(100dvh - 265px)}.shophead .switch{margin:12px 0 8px}
+.modeBtns{display:flex;padding:4px;background:#dce5e9;border-radius:10px;gap:3px}
+.modeBtns button{padding:7px 12px;border-radius:7px;color:var(--muted);font-weight:650;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.modeBtns [aria-pressed=true]{color:white;background:#19394a;box-shadow:0 2px 4px #1634421a}.modeBtns [aria-pressed=false]:hover{background:#e8f0f3}
+.journey{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+.journey button{flex:1;background:#fff;border:1px solid #d5e0e5;border-radius:9px;color:#425c6a;font-weight:650;padding:9px 0;font-size:15px}
+.journey button:hover{border-color:var(--sea)}.journey button.selected{border-color:#68b8ab;background:#dbf3ee;color:#005e55;box-shadow:inset 0 -2px #087970}
+.mission{overflow:hidden;box-shadow:0 3px 8px #18354809;border-color:#cddde2}
+.missionBar{display:flex;align-items:center;background:var(--ink);gap:18px;padding:13px 22px;color:#e3edf2;font-size:14px;font-weight:600}.missionBar span:last-child{color:#ffdc91}.missionBar b{font-size:16px}
+.dots{display:flex;align-items:center;gap:4px;flex:1}.dots i{height:5px;border-radius:3px;flex:1;background:#3f5b69}.dots i.taken{background:#55c7ab}.dots i.live{background:#ffd082;height:8px}
+.inner{padding:20px 24px}.titleblock{display:flex;align-items:center;gap:15px}.titleblock .pic{width:55px;height:55px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.05px;color:#15756c;font-weight:750;margin-bottom:2px}
+.titleblock h2{color:#102f3e;line-height:1.2;font-size:clamp(22px,2.1vw,28px);letter-spacing:-.6px}
+.address,.from,.notice,.btns,.goals,.need,.need>div,.peek{display:flex;align-items:center;gap:10px}
+.address{background:#eff5f7;border-radius:10px;padding:13px 16px;margin:17px 0 14px;color:#1c4859}
+.address>div{flex:1}.address b,.address span{display:block}.address b{font-size:19px;color:var(--ink)}.address span{font-size:15px}.address button{font-size:17px;white-space:nowrap}
+.from{font-size:15px;line-height:1.4;margin:13px 0;color:#435d6b}
+.instruction{font-size:17px;line-height:1.5}.notice{font-size:15px;color:#704916;background:#fff5e0;padding:10px 13px;border-radius:9px;margin-top:12px}
+.goals{padding:12px 18px;background:#e4f6f1;border-radius:10px;color:#0b5b54;gap:0}
+.goals>div{width:50%;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.goals>div+div{padding-left:22px;border-left:1px solid #aaced0}
+.goals span{font-size:14px;color:#32635f;font-weight:500}
+.goals b,.goals strong{margin-top:4px;font-size:20px;font-variant-numeric:tabular-nums}
+.goals strong{font-size:27px;color:#005d50}
+.need{display:grid;grid-template-columns:1fr minmax(74px,17%) minmax(94px,19%);padding:9px 4px;gap:7px;font-size:15px;border-bottom:1px solid #e1eaed}
+.need>*:not(:first-child){text-align:right;font-size:16px;font-variant-numeric:tabular-nums}.need b:last-child{color:#10665d}
+.need small{font-size:12.5px;line-height:1.1;display:block;color:var(--muted);margin:2px 0}
+.need.legend{margin-top:9px;color:#526976}.need.legend span{font-size:13px}
+.btns{margin-top:18px}.btns .primary{margin-left:auto;justify-content:center;min-width:190px;padding:12px 22px;font-size:16px;gap:15px}.btns .outline{font-size:15px}
+.queue{margin-top:15px;overflow:hidden;padding:0 20px}.queue .heading{padding:9px 1px;color:#325263}.queue .heading>b{font-size:16px}.peek{width:100%;padding:11px 1px;text-align:left;border-top:1px solid var(--line);font-size:15px;font-weight:600;gap:11px}
+.peek .seq{color:#617e8a;font-size:13px}.peek b{margin-left:auto;font-size:13px;white-space:nowrap;color:#53717d}.peek>svg:last-child{color:#53717d}.peek:hover{color:var(--sea)}
+.congratulations{text-align:center;padding:35px 20px;color:var(--sea)}.congratulations p{margin:14px 0;color:var(--ink)}
+.keep{color:#805117;font-size:12.5px;display:block;font-weight:600;margin-top:3px}
+.step .pic{width:31px;height:31px}.expanded .name{color:#00685e}.expanded:not(.finished){background:#f4fbf9;box-shadow:inset 4px 0 var(--sea)}
+.mini.source{font-size:12px}.route .step{padding:13px 0}
+@media(min-width:941px){.top{padding:16px 0}.tab{padding-top:10px;padding-bottom:11px}.overview{padding:19px 0}.overview h1{font-size:29px}}
+@media(max-width:1190px){.tools{gap:5px}.tools .outline{padding:10px}.modeBtns button{font-size:13px;padding:8px}.overview{flex-wrap:wrap;gap:12px}}
+@media(max-width:940px){.tools{width:100%}.tools .mobile{margin-left:auto}.overview{padding:14px 0}}
+@media(max-width:700px){.modeBtns{width:100%;order:2}.modeBtns button{flex:1;justify-content:center;font-size:14px}.overview{gap:10px}.tools{gap:7px}.tools .outline,.tools .primary{padding:8px 10px}.inner{padding:15px 14px}.missionBar{padding:11px 14px;font-size:12px;gap:10px}.dots{gap:2px}.dots i{height:4px}.dots i.live{height:6px}.journey{gap:4px;margin-bottom:10px}.journey button{padding:8px 0;font-size:13px}.titleblock{gap:10px}.titleblock h2{font-size:21px}.titleblock .pic{width:45px;height:45px}.kicker{font-size:10px;letter-spacing:.7px}.address{padding:10px;margin:14px 0 12px;gap:7px}.address b{font-size:16px}.address span{font-size:13px}.address button{padding:7px;font-size:14px;gap:5px}.instruction{font-size:15px}.from,.notice{font-size:14px}.goals{padding:11px 12px}.goals span{font-size:12px}.goals b{font-size:16px}.goals strong{font-size:23px}.goals>div+div{padding-left:11px}
+.need{grid-template-columns:1fr 54px 70px;gap:4px;font-size:13.5px}.need>div{gap:6px}.need.legend span{font-size:11.5px}.need>*:not(:first-child){font-size:14px}.need .pic{width:24px;height:24px}.need small{font-size:11px}
+.btns .primary{padding:10px 12px;min-width:0;font-size:15px;gap:8px}.btns .outline{font-size:14px;padding:10px}.btns .mutebtn{font-size:13px}.btns{gap:5px;flex-wrap:wrap}
+.queue{padding:0 13px}.peek{gap:8px;font-size:14px}.peek .seq{display:none}.peek b{font-size:12px}.peek>svg:last-child{display:none}.step .pic{width:25px;height:25px}.step .name{font-size:14px}.step .target{padding:5px 6px}.keep{font-size:11px}.tools .outline:nth-child(2){margin-right:0}
+}
+@media(max-width:380px){.tools .outline,.tools .primary{padding:8px 6px;gap:3px}.tools{gap:4px}.address>svg,.step .pic{display:none}.need{grid-template-columns:1fr 43px 60px}.titleblock h2{font-size:19px}.journey button{font-size:11.5px}}
+[hidden]{display:none!important}.tools [data-a="focus"]{white-space:nowrap}
+@media(max-width:700px){.top{padding:10px 0}.tabs .tab svg{width:32px;height:32px}.tab{padding:7px 2px}.tools .outline,.tools .primary{padding:7px 9px}.tools [data-a="focus"] svg{display:none}.overview{gap:7px}.tools{gap:5px}.tools .mobile{margin-left:auto}.modeBtns{padding:3px}.sub{margin-top:3px}.journey{scroll-margin-top:0}.tools .outline[data-a=reset]{margin:0}}
+@media(max-width:380px){.tools .outline,.tools .primary{padding:7px 5px;font-size:12px}.tools{gap:4px}.tools [data-a="skill"] svg{display:none}.tab b.brief{font-size:10px}}
+@media(max-width:940px){.journey .bagShortcut{flex:0 0 36px;justify-content:center;align-items:center;color:#07695e}.journey{position:sticky;top:0;z-index:2;background:#eef2f3;padding:6px 0;margin:-6px 0 5px}.list{max-height:calc(90dvh - 218px)}.showbuy aside{z-index:5}}
+@media(max-width:380px){.journey .bagShortcut{flex-basis:30px}}
+.useNow{display:block;color:#07695e;font-size:12px;margin-top:3px;font-weight:600}.scope span:first-child{font-weight:650;color:#214757}.board aside{min-width:min(347px,100%)}.legend span{white-space:nowrap}
+
+.gameIcon{position:relative;display:inline-block;flex:none;vertical-align:middle;border-radius:6px;overflow:hidden;background:#1a2934;box-shadow:0 0 0 1px #0f233758}
+.gameIcon>img,.gameIcon>svg.pic,.gameIcon.profession>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gameIcon>img{display:block}
+.gameIcon:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #06141b6b;pointer-events:none}
+.gameIcon.q2:after{box-shadow:inset 0 0 0 1.5px #46b83c}.gameIcon.q3:after{box-shadow:inset 0 0 0 1.5px #318bff}
+.gameIcon.profession{width:44px;height:44px;border-radius:9px;box-shadow:0 0 0 1px #ffdf9c70,0 1px 3px #0004}
+.titleblock .pic{width:56px;height:56px;border-radius:9px}.titleblock .gameIcon>svg.pic{width:100%;height:100%}.bagname{font-size:14px;color:#516673;line-height:1.35;margin-top:3px;font-weight:400}.bagname a{text-decoration-color:#9bb3bc}
+.buy .gameIcon{width:30px;height:30px}.need .gameIcon{width:31px;height:31px}
+.material{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 4px}.material{max-width:100%;overflow-wrap:anywhere}.material b{white-space:nowrap}.material .gameIcon,.how .gameIcon{width:23px;height:23px}.how .gameIcon{margin-right:7px}.from .gameIcon{width:25px;height:25px}.strike .gameIcon>svg.pic{opacity:1}
+#zoomIcon{display:flex;align-items:center;gap:12px;padding:11px 15px 11px 11px;background:#102634;color:#ffdd97;position:fixed;z-index:20;pointer-events:none;border:1px solid #aa9566;border-radius:11px;box-shadow:0 6px 20px #071a2c40;max-width:min(360px,calc(100vw - 20px));font-size:15px;line-height:1.28}
+#zoomIcon img{width:56px;height:56px;border-radius:7px}#zoomIcon small{display:block;color:#c3d6e0;font-size:12px;margin-top:4px}
+@media(max-width:1090px){.gameIcon.profession{width:34px;height:34px}}
+@media(max-width:700px){.gameIcon.profession{width:32px;height:32px;border-radius:6px}.titleblock .pic{width:46px;height:46px}.need .gameIcon{width:27px;height:27px}.bagname{font-size:13px}.need>div{min-width:0}.need>div span{overflow-wrap:anywhere}.step .pic{display:inline-block}.step .gameIcon>svg.pic{width:100%;height:100%}}
+@media(max-width:380px){.step .gameIcon{width:22px;height:22px}.need .gameIcon{width:23px;height:23px}}
+</style></head>
+<body><header><svg class="ridge" viewBox="0 0 1400 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#244757" d="M0 106L185 53L239 88L450 15L568 77L781 10L874 52L1013 0L1156 86L1286 28L1400 63V200H0Z"/><path fill="#183643" d="M0 120L400 46L481 88L648 38L819 79L955 37L1264 115L1400 56V200H0Z"/></svg>
+<div class="wrap"><div class="top"><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" fill="#ffce78" aria-hidden="true"><path d="M1 12h33v5h-5l-4 5 5 6H11l4-6-4-4H7zM11 3l3-2 6 8-3 2zM15 5l12-4 1 3-11 4zM4 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>Мастерская <small>Профессии 1–300</small></div><div class="server">WoW Forever <b>Орда</b><small>EU PvE</small></div></div><nav class="tabs" aria-label="Выбери профессию" id="tabs"></nav></div></header>
+<main class="wrap" id="main"></main><dialog id="modal"></dialog><div role="status" id="toast" hidden></div>
+<script>
+const guides=[
+{key:"leatherworking",name:"Кожевничество",short:"Кожа",cost:"55–95",accent:"#eaad61",
+tip:"На 205 захвати в Фералас запас плотной кожи и шелковых нитей. До 300 тебе больше не придётся искать учителя.",groups:[
+[1,"Громовой Утёс","Мак","42, 43","Средний ярус. Изучи кожевничество с лимитом 75. Если есть свободные очки Наследия, возьми «Сверхурочную работу» до 5/5.",[
+[40,"Комплект легкой брони",42,"Тонкая кожа","Продай готовые комплекты торговцу."],
+[75,"Тисненые кожаные перчатки",36,"3 Тонкая кожа|2 #Грубая нить"]]],
+[75,"Громовой Утёс","Тарн","42, 43","В той же мастерской подними лимит до 150.",[
+[0,"Обработанная средняя шкура",20,"Средняя шкура|#Соль","Оставь 20 шкур для тёмных поясов."],
+[105,"Тонкий кожаный пояс",24,"6 Тонкая кожа|2 #Грубая нить","Сохрани 20 поясов. Если навык вырос раньше, всё равно доделай 20."],
+[125,"Темный кожаный пояс",20,"~Тонкий кожаный пояс|~Обработанная средняя шкура|2 #Тонкая нить|#Серая краска","Используй пояса и шкуры с двух предыдущих шагов."]]],
+[125,"Громовой Утёс","Уна","42, 43","В той же мастерской подними лимит до 225. Нужен 20-й уровень персонажа.",[
+[0,"Обработанная тяжелая шкура",30,"Тяжелая шкура|3 #Соль","Оставь все 30 шкур. По 15 уйдёт на наплечники и перчатки."],
+[150,"Плащ жителя холмов",8,"5 Толстая кожа|2 #Тонкая нить"],
+[165,"Варварские наплечники",15,"8 Толстая кожа|~Обработанная тяжелая шкура|2 #Тонкая нить"],
+[180,"Перчатки стража",15,"4 Толстая кожа|~Обработанная тяжелая шкура|#Шелковая нить"],
+[205,"Ночная головная повязка",21,"5 Плотная кожа|2 #Шелковая нить"]]],
+[205,"Фералас • Лагерь Мохаче","Нарана Железная Шкура","74, 43","Подними лимит до 300 за 5 золотых. Купи рецепт ночных штанов. Дальше нужны только выкройки с аукциона.",[
+[240,"Ночные штаны",47,"14 Плотная кожа|4 #Шелковая нить","На 225 проверь второе очко Наследия. Продавай штаны торговцу."],
+[274,"Тяжелый жилет Скорпида",43,"6 Грубая кожа|6 Толстая чешуя скорпида|#Руническая нить","В списке рецептов ищи «Тяжелый жилет Скорпида».","Выкройка: жилет из толстой чешуи скорпида"],
+[294,"Поножи из толстой чешуи скорпида",29,"8 Грубая кожа|12 Толстая чешуя скорпида|#Руническая нить","После 280 покупай чешую партиями по 60 штук на 5 попыток.","Выкройка: поножи из толстой чешуи скорпида"],
+[300,"Гибельный кожаный пояс",7,"14 Грубая кожа|2 #Черная краска|2 #Руническая нить","Если чешуя дорогая, можно перейти на этот пояс уже с 275.","Выкройка: гибельный кожаный пояс"]]]]},
+{key:"enchanting",name:"Наложение чар",short:"Чары",cost:"50–80",accent:"#b9a2ff",tip:"Положи в сумку наручи, обувь, плащ и перчатки. Повторяй чары на одной вещи и подтверждай замену. Рунные жезлы оставь.",groups:[
+[1,"Громовой Утёс","Мот Рассветный Странник","45, 39","Изучи наложение чар до 75. Возьми медный жезл и частицы магии у продавца рядом.",[
+[0,"Рунный медный жезл",1,"#Медный жезл|#Частица магии","Оставь в сумке. Это инструмент."],
+[20,"Чары для наручей: низшая выносливость",18,"#Частица магии","Повторяй на одних наручах."],
+[75,"Малый магический жезл",55,"Малая магическая субстанция|#Простая древесина","Сравни цены. Одна большая магическая субстанция разбирается правой кнопкой на три малые. Готовые магические жезлы продай."]]],
+[75,"Громовой Утёс","Тег Рассветный Странник","45, 38","Подними лимит до 150. Продолжай делать малые жезлы.",[
+[85,"Малый магический жезл",11,"Малая магическая субстанция|#Простая древесина","","="],
+[100,"Большой магический жезл",15,"2 Малая магическая субстанция|#Простая древесина"],
+[0,"Рунный серебряный жезл",1,"Серебряный жезл|3 Странная пыль|4 Малая магическая субстанция|Камень теней","Оставь для следующих чар."],
+[130,"Большой магический жезл",37,"2 Малая магическая субстанция|#Простая древесина","Продай обычные магические жезлы.","="],
+[150,"Чары для браслетов: малая выносливость",20,"Пыль духа","Выбери вариант за одну пыль духа."]]],
+[150,"Когтистые горы","Хгарт","49, 57","Поднимись на утёс над Приютом у Солнечного Камня. Подними лимит до 225. На 210 выучи и чары для перчаток «Ловкость» перед отъездом.",[
+[0,"Рунный золотой жезл",1,"Золотой жезл|Радужная жемчужина|Великая астральная субстанция|Пыль духа","Оставь для следующих чар."],
+[160,"Чары для браслетов: малая выносливость",10,"Пыль духа","","="],
+[190,"Чары для обуви: малая ловкость",32,"Пыль духа"],
+[200,"Чары для браслетов: сила III",10,"Пыль провидения"],
+[0,"Рунный жезл истинного серебра",1,"Жезл из истинного серебра|Черная жемчужина|Великая таинственная субстанция|Пыль провидения","Не продавай до 300. Нужен и для масел."],
+[205,"Чары для браслетов: сила III",4,"Пыль провидения","","="],
+[210,"Чары для плаща: защита IV",5,"Пыль провидения"],
+[225,"Чары для перчаток: ловкость",15,"Пыль провидения","Выучи именно у Хгарта. Оставь этот рецепт для прокачки после Ульдамана."]]],
+[225,"Бесплодные земли • Ульдаман","Аннора","68, 43","Координаты заднего входа в подземелье. Убей всех скорпидов в комнате Анноры, чтобы она появилась. Подними лимит до 300 за 5 золотых. На низком уровне иди с группой.",[
+[255,"Чары для перчаток: ловкость",44,"Пыль провидения","Используй рецепт Хгарта. У Анноры нужен только новый ранг.","="]]],
+[255,"Силитус • Крепость Кенария","Кания","52, 40","Второй этаж таверны. Сразу купи обе формулы у Кании. Хрустальные колбы есть у продавцов товаров для алхимии.",[
+[275,"Малое масло маны",31,"Сонная пыль|Лиловый лотос|#Хрустальная колба","Освободи место в сумках. Продавай масло партиями.","#Формула: малое масло маны"],
+[300,"Волшебное масло",37,"3 Пыль иллюзий|2 Огнецвет|#Хрустальная колба","Покупай пыль на 5 попыток за раз после 285.","#Формула: волшебное масло"]]]]},
+{key:"tailoring",name:"Портняжное дело",short:"Ткань",cost:"195–285",accent:"#73b8e4",tip:"После 205 сравни цену рулона рунной ткани с ценой пяти кусков. Для последних рецептов делай по 5 вещей. Рулоны на весь путь сразу не покупай.",groups:[
+[1,"Подгород • квартал Магии","Виктор Уорд","70, 30","Изучи портняжное дело до 75. Сначала найди на аукционе выкройку красной льняной сумки.",[
+[50,"Рулон льняной ткани",272,"2 Льняной материал","Оставь рулоны. На 50 переходи к сумкам, потом делай по 4 рулона на каждую сумку по мере надобности. Расчёт на весь этап."]]],
+[50,"Подгород • квартал Магии","Рианнон Дэвис","70, 30","Подними лимит до 150. У продавца рядом возьми краску и нити.",[
+[100,"Красная льняная сумка",68,"4 ~Рулон льняной ткани|#Тонкая нить|#Красная краска","Если кончились рулоны, сделай ещё 4 из 8 кусков льна. Продавай сумки сразу.","Выкройка: красная льняная сумка"],
+[0,"Рулон шелка",130,"4 Шелковый материал","Оставь 20 для капюшонов, 30 для сумок и 80 для плащей. Если навык ниже 120, сделай ещё несколько."],
+[125,"Лазурный шелковый капюшон",5,"2 ~Рулон шелка|2 #Синяя краска|#Тонкая нить"]]],
+[125,"Подгород • квартал Магии","Джозеф Грегориан","71, 31","Подними лимит до 225. Доделай капюшоны до 130.",[
+[130,"Лазурный шелковый капюшон",5,"2 ~Рулон шелка|2 #Синяя краска|#Тонкая нить","","="],
+[140,"Маленькая шелковая сумка",10,"3 ~Рулон шелка|2 Толстая кожа|3 #Тонкая нить"],
+[150,"Рулон магической ткани",94,"5 Магическая ткань","Оставь все. На 150 переходи к плащам. Остальные рулоны делай по мере надобности на поножи."],
+[170,"Длинный шелковый плащ",20,"4 ~Рулон шелка|Зелье маны|#Шелковая нить"],
+[205,"Черные поножи из магической ткани",47,"2 ~Рулон магической ткани|3 #Шелковая нить","Когда закончатся рулоны, делай ещё по два на пару поножей."]]],
+[205,"Предгорья Хилсбрада • Мельница Таррен","Дэрил Стак","64, 21","Подними лимит до 300 за 5 золотых. Выучи рулон рунной ткани на 205 и пояс из рунной ткани на 210.",[
+[0,"Рулон рунной ткани",30,"5 Рунная ткань","Оставь для поясов. Дальше расход рунной ткани на дополнительные рулоны уже учтён."],
+[230,"Пояс из рунной ткани",16,"3 ~Рулон рунной ткани|#Руническая нить","Первых 30 рулонов хватит на 10 поясов. Сделай ещё примерно 18 рулонов для оставшихся поясов. На 225 проверь очко Наследия.",null,"90 Рунная ткань"],
+[255,"Одеяние из яркой ткани",31,"5 ~Рулон рунной ткани|2 Золотой слиток|#Руническая нить","На 1 одеяние сделай 5 рулонов из 25 кусков рунной ткани.","Выкройка: одеяние из яркой ткани","775 Рунная ткань"],
+[295,"Одеяние из чародейской ткани",67,"8 ~Рулон рунной ткани|2 Сонная пыль|#Руническая нить","На 1 одеяние нужно 40 кусков рунной ткани. Если выкройка слишком дорогая, с 260 можно перейти на наплечники. До 260 продолжай одеяние из яркой ткани.","Выкройка: одеяние из чародейской ткани","2680 Рунная ткань"],
+[300,"Наплечники из рунной ткани",20,"7 ~Рулон рунной ткани|2 Железношелковая паутина|4 Грубая кожа|#Руническая нить","Сделай 7 рулонов на попытку из 35 кусков ткани. Рецепт зелёный, закупай на 2–3 попытки.","Выкройка: наплечники из рунной ткани","700 Рунная ткань"]]]]},
+{key:"blacksmithing",name:"Кузнечное дело",short:"Кузница",cost:"240–315",accent:"#e58864",tip:"Работай у наковальни с кузнечным молотом в сумке. На 175 подготовь шлифовальные камни для рапир. Не продавай молот, он пригодится инженеру.",groups:[
+[1,"Оргриммар • Аллея Чести","Уг’ток","81, 24","Изучи кузнечное дело до 75. Купи кузнечный молот и встань у наковальни.",[
+[25,"Грубое точило",25,"Грубый камень"],
+[75,"Грубый шлифовальный камень",74,"2 Грубый камень","Сохрани 10 шлифовальных камней для жезлов."]],"#Кузнечный молот"],
+[75,"Оргриммар • Аллея Чести","Рык","80, 23","Подними лимит до 150.",[
+[80,"Серебряный жезл",5,"Серебряный слиток|2 ~Грубый шлифовальный камень"],
+[125,"Грубые бронзовые поножи",46,"6 Бронзовый слиток"]]],
+[125,"Оргриммар • Аллея Чести","Сару Холодная Ярость","82, 23","Подними лимит до 225. Купи рецепт твердого шлифовального камня на 175.",[
+[140,"Бронзовый короткий меч",20,"5 Бронзовый слиток|4 #Слабый плавень|2 Жесткая кожа"],
+[175,"Зеленые железные наручи",38,"6 Железный слиток|#Зеленая краска"],
+[0,"Твердый шлифовальный камень",28,"4 Твердый камень","Оставь 28 для рапир. Если не достиг 185, доделай твердые точила из одного твердого камня за попытку."],
+[205,"Тяжелые мифриловые латные рукавицы",21,"6 Мифриловый слиток|4 Магическая ткань","Отложи ещё 200 мифриловых слитков и 120 магической ткани на капюшоны."]]],
+[205,"Тернистая долина • Пиратская Бухта","Брикк Мастерец","29, 76","Подними лимит до 300 за 5 золотых. На 205 выучи капюшон, на 225 вернись за массивным точилом.",[
+[225,"Мифриловый капюшон",20,"10 Мифриловый слиток|6 Магическая ткань","Продай готовые капюшоны торговцу."],
+[235,"Массивное точило",16,"Массивный камень","На 235 рецепт серый. Дальше нужны только чертежи с аукциона."],
+[255,"Ослепительная мифриловая рапира",28,"14 Мифриловый слиток|Аквамарин|2 Малый лунный камень|2 Моховой агат|~Твердый шлифовальный камень|2 Магическая ткань","Используй запас с 175. Дополнительный шлифовальный камень делается из 4 твердых камней.","Чертеж: ослепительная мифриловая рапира"],
+[275,"Ториевые сапоги",20,"20 Ториевый слиток|8 Грубая кожа|4 Зеленый кристалл силы","Зелёные кристаллы нужны на сапоги. Красные оставь для поножей.","Чертеж: ториевые сапоги"],
+[300,"Ториевые поножи",26,"26 Ториевый слиток|4 Красный кристалл силы","После 295 делай по одной паре. Продай торговцу.","Чертеж: ториевые поножи"]]]]},
+{key:"engineering",name:"Инженерное дело",short:"Инженерия",cost:"22–42",accent:"#83c8b0",tip:"Положи кузнечный молот в сумку. Сохрани вращатель и гироинструмент. Взрывчатку расходуй на бомбы и патроны.",groups:[
+[1,"Оргриммар • Аллея Чести","Тунд","76, 24","Изучи инженерное дело до 75. Если нет кузнечного молота, купи один. Работай у наковальни.",[
+[0,"Грубое взрывчатое вещество",50,"Грубый камень","Оставь все 50 для бомб."],
+[0,"Горсть медных винтов",25,"Медный слиток","Оставь 25 горстей. Если навык ниже 50, продолжай делать винты до 50."]],"#Кузнечный молот"],
+[50,"Оргриммар • Аллея Чести","Ногг","76, 25","Подними лимит до 150. Выучи вращатель, как только он станет доступен.",[
+[0,"Тангенциальный вращатель",1,"6 Медный слиток","Оставь в сумке. Если рецепт закрыт, начни с медных бомб и вернись за вращателем на 55."],
+[75,"Грубая медная бомба",25,"Медный слиток|~Горсть медных винтов|2 ~Грубое взрывчатое вещество|Льняной материал","Если не хватает деталей, изготовь их по первым двум рецептам."],
+[0,"Низкосортное взрывчатое вещество",45,"Необработанный камень","Оставь все для динамита."],
+[100,"Низкосортный динамит",15,"3 ~Низкосортное взрывчатое вещество|Льняной материал"],
+[125,"Очки летающего тигра",25,"6 Тонкая кожа|2 Тигровый глаз"]]],
+[125,"Оргриммар • Аллея Чести","Роксик","76, 25","Подними лимит до 225. Перед отъездом зайди к Совику рядом, 75.5, 25.4. Купи чертеж ториевого устройства на 260.",[
+[0,"Тяжелое взрывчатое вещество",86,"Тяжелый камень","Оставь для бомб. Если навык ниже 140, сделай ещё."],
+[170,"Большая бронзовая бомба",43,"2 ~Тяжелое взрывчатое вещество|3 Бронзовый слиток|Серебряный контакт","Серебряные контакты выгодно брать готовыми."],
+[175,"Гирокронатом",5,"Железный слиток|Золотое силовое ядро"],
+[0,"Шлицевой гироинструмент",1,"4 Стальной слиток","Оставь для очков. Если готовый инструмент стоит дешевле 4 стальных слитков, купи его и пропусти изготовление."],
+[0,"Твердое взрывчатое вещество",78,"2 Твердый камень","Оставь для сефориевых зарядов."],
+[200,"Гирокронатом",16,"Железный слиток|Золотое силовое ядро","","="],
+[225,"Большой сефориевый заряд",39,"2 ~Твердое взрывчатое вещество|2 Толстая кожа|#Освежающая ключевая вода","Проверь, что купил у Совика чертеж ториевого устройства до вылета в Танарис.","Чертеж: большой сефориевый заряд"]],"#Чертеж: ториевое устройство"],
+[225,"Танарис • Прибамбасск","Жужжер Скрепокрыл","52, 28","Подними лимит до 300 за 5 золотых. Учитель стоит возле почты. На 250 выучи у него концентрированное взрывчатое вещество.",[
+[250,"Суперочки «Кошачий глаз»",29,"4 Плотная кожа|2 Аквамарин|Настой «Кошачий глаз»","Молот, вращатель и гироинструмент держи в сумке.","Чертеж: суперочки \"Кошачий глаз\""],
+[260,"Концентрированное взрывчатое вещество",29,"2 Массивный камень","Оставь минимум 15 для патронов. Если дошёл до 260 раньше, доделай до 15 штук."],
+[285,"Ториевое устройство",26,"3 Ториевый слиток|Рунная ткань","Если не купил чертеж в Оргриммаре, проверь аукцион.","!Чертеж: ториевое устройство"],
+[300,"Ториевые гильзы",15,"2 Ториевый слиток|~Концентрированное взрывчатое вещество","Ищи на аукционе именно «ториевые патроны». В окне рецептов они могут называться «Ториевые гильзы».","Чертеж: ториевые патроны"]]]]}
+];const $=q=>document.querySelector(q);
+const drawings={list:'<path d="M7 5h14M7 12h14M7 19h14M3 5h.2M3 12h.2M3 19h.2"/>',player:'<path d="M6 4v16l13-8Z"/>',back:'<path d="M20 12H4l7-7m-7 7 7 7"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+check:'<path d="m4 12 5 5L20 6"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>',
+bag:'<path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 018 0v3"/>',
+down:'<path d="m5 9 7 7 7-7"/>',star:'<path d="m12 2 3.2 6.5L22 10l-5 5 1 7-6-3-6 3 1-7-5-5 6.8-1.5Z"/>',
+reset:'<path d="M3 5v6h6M3 11a9 9 0 119 10"/>',next:'<path d="M3 12h17m-7-7 7 7-7 7"/>',close:'<path d="M5 5l14 14M19 5 5 19"/>',locate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>'};
+const ico=(k,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+drawings[k]+'</svg>';
+const art=[
+'<path fill="#a34c29" stroke="#ffe0a2" stroke-width="2" d="M10 15l11-8q10 15 22 0l11 8q-13 15-1 32L43 56q-10-12-22 0l-11-9q13-17 0-32Z"/><path fill="#eb994d" d="M19 16q15 10 26 0-9 13-1 30-12-8-24 0 9-16-1-30"/><path fill="none" stroke="#fff1bc" stroke-dasharray="3 3" stroke-width="2" d="M17 14q12 19-1 34m30-34q-10 18 2 34"/>',
+'<path stroke="#db975d" stroke-width="7" d="M14 52 39 27"/><path stroke="#ffe3a2" stroke-width="2" d="M12 51 35 28"/><path fill="#9662cd" stroke="#ebdeff" stroke-width="2" d="m26 25 8-13 18-2-2 17-11 9Z"/><path fill="#e1c9ff" d="m28 25 22-13-15 17-1-8 1-7Z"/><path fill="#ffdd89" d="m25 24 15 14-4 3-14-14ZM15 9l2 7 7 2-7 2-2 7-2-7-7-2 7-2zm32 28 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>',
+'<g transform="rotate(19 32 32)"><path fill="#ffce78" d="M16 10h32v7H16zm0 37h32v7H16z"/><path fill="#5a97d1" d="M20 17h24v30H20z"/><path stroke="#bce9ff" stroke-width="3" d="m20 23 24-3m-24 9 24-3m-24 9 24-3m-24 9 24-3m-24 9 24-3"/></g><path stroke="#edf9ff" stroke-width="2.8" d="M54 19 29 54"/><path d="M49 25q9 3 7 19T42 49" stroke="#bce9ff" fill="none"/>',
+'<path fill="#9eb8cb" d="M5 24h52v10H46l-6 9 9 9H15l8-10-6-7H12Z"/><path fill="#f3faff" d="M5 24h52v5H8Z"/><path stroke="#ce7544" stroke-width="5" d="m24 16 21-9"/><path stroke="#ffcb73" stroke-width="12" d="m21 7 5 14"/><path fill="#ffd46a" d="m11 10 2 4 4 2-4 1-2 5-2-5-4-1 4-2z"/>',
+'<circle cx="32" cy="32" r="20" fill="#e8a750" stroke="#fcdc8d" stroke-dasharray="8 8" stroke-width="9"/><circle cx="32" cy="32" r="15" fill="#643f34" stroke="#ffe3a8" stroke-width="3"/><circle cx="32" cy="32" r="10" fill="#51a7a5"/><circle cx="29" cy="29" r="5" fill="#c6fafa"/>'];
+function vectorMed(i){return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#112431" stroke="'+guides[i].accent+'" stroke-width="1.5"/>'+art[i]+'</svg>'}
+const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const parse=s=>(s||'').split('|').filter(Boolean).map(r=>{let [,n,k,name]=r.match(/^(?:(\d+) )?([~#]?)(.+)$/);return {n:Number(n||1),k,name}});
+for(const p of guides){
+ p.steps=[];p.groups.forEach(([start,city,npc,pos,note,items,extra],g)=>{
+  let startIndex=p.steps.length;
+  p.steps.push({trainer:true,g,start,city,npc,pos,note,extra:parse(extra)});
+  for(const [to,title,n,raw,note,source,extra] of items){
+   p.steps.push({g,to,title,n,note,source,raw:parse(raw),extra:parse(extra),npc,city,pos})
+  }
+  p.groups[g].first=startIndex;
+ });
+}
+let saved=true;
+function read(k,d){try{return JSON.parse(localStorage.getItem('masters1.'+k))??d}catch{saved=false;return d}}
+function write(k,v){try{localStorage.setItem('masters1.'+k,JSON.stringify(v))}catch{saved=false}}
+let index=Math.max(0,guides.findIndex(x=>x.key===(location.hash.slice(1)||read('active','')))),p,state,opened,scope='stage',timer;
+const initial=()=>({done:{},buys:{}});
+const persist=()=>write(p.key,state);
+const next=()=>p.steps.findIndex((s,i)=>!state.done[i]);
+const current=()=>opened>=0?opened:next()>=0?next():p.steps.length-1;
+function choose(i){index=i;p=guides[i];state=read(p.key,initial());opened=Number.isInteger(state.cursor)&&p.steps[state.cursor]?state.cursor:next();scope='stage';write('active',p.key);render();window.scrollTo({top:0,behavior:'instant'})}
+function toast(s){$('#toast').hidden=false;$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2200)}
+function tabs(){
+ $('#tabs').innerHTML=guides.map((q,i)=>{
+ const count=Object.values(i===index?state.done:read(q.key,initial()).done).filter(Boolean).length;
+ return '<button data-a="tab" data-v="'+i+'" aria-pressed="'+(index===i)+'" class="tab '+(index===i?'on':'')+'">'+med(i)+'<span><b class="full">'+q.name+'</b><b class="brief">'+q.short+'</b><small>'+count+' из '+q.steps.length+'<span class="desk"> шагов</span></small></span></button>'
+ }).join('')
+}
+function tick(i,done,type,label){return '<button class="tick '+(done?'checked':'')+'" data-a="'+type+'" data-v="'+i+'" role="checkbox" aria-checked="'+!!done+'" aria-label="'+safe(label)+'">'+(done?ico('check',15):'')+'</button>'}
+function details(s,i){
+ let str='';
+ if(!s.trainer){
+ let origin=s.source==='='?'Используй уже изученный рецепт.':s.source?.startsWith('#')?'Купи у Кании и изучи «'+s.source.slice(1)+'».':s.source?.startsWith('!')?'Изучи «'+s.source.slice(1)+'» от Совика.':s.source?'Купи на аукционе и изучи «'+s.source+'».':'Выучи у тренера <b>'+s.npc+'</b> ('+s.pos+').';
+ let action=s.to?'Делай до навыка <b>'+s.to+'</b>. Ориентир — '+s.n+' '+times(s.n)+'.':'Сделай <b>'+s.n+' '+times(s.n)+'</b>, даже если навык уже вырос.';
+ str='<p class="how">'+sourceIcon(s.source)+origin+' '+action+'</p>'+objectName(s.title)+'<div class="mini">На одну попытку</div><div class="materials">'+s.raw.map(m=>'<span class="material '+(m.k==='~'?'kept':'')+'">'+picture(m.name)+'<b>'+m.n+' ×</b> '+m.name+(m.k==='~'?' · из запаса':'')+'</span>').join('')+'</div>';
+ }
+ if(s.note)str+=s.trainer?'<p>'+s.note+'</p>':'<div class="note">'+s.note+'</div>';
+ str+='<div class="controls"><button class="primary" data-a="done" data-v="'+i+'">'+(state.done[i]?'Снять отметку':(i===p.steps.length-1?'Завершить':'Готово, дальше')+' '+ico('next',16))+'</button><button class="mutebtn" data-a="one">'+ico('bag',16)+' Покупки на шаг</button></div>';
+ return str
+}
+function times(n){return n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'раза':'раз'}
+const motifs={
+hide:'<path fill="currentColor" d="M6 9 13 4Q20 12 27 4L34 9Q24 20 34 31L27 36Q20 28 13 36L6 31Q16 20 6 9Z"/><path d="M13 10Q19 20 12 30M27 10Q21 20 28 30" fill="none" stroke="#ffe0a2" stroke-dasharray="2 2"/>',
+thread:'<g transform="rotate(30 20 20)"><path fill="#f3c98d" d="M11 4H29V8H11ZM11 32H29V36H11Z"/><rect x="13" y="8" width="14" height="24" fill="currentColor"/><path stroke="#fef3d8" stroke-opacity=".65" d="m13 13 14-3m-14 8 14-3m-14 8 14-3m-14 8 14-3m-14 7 14-3"/></g>',
+cloth:'<path fill="currentColor" d="m3 17 10-9 24 6v10l-9 9L3 27Z"/><path fill="#000" opacity=".22" d="M4 19 27 25 36 16V24L28 32 4 26Z"/><path stroke="#fffae2" fill="none" d="M4 22 27 28 36 19M23 11 14 20V29M26 12 17 21V30"/>',
+bar:'<path fill="currentColor" d="m4 24 17-17 11 2 4 10-17 15-15-3Z"/><path fill="#fff" opacity=".28" d="M5 24 21 7 32 9 16 26Z"/><path fill="#000" opacity=".25" d="m4 24 12 2 3 8-15-3Z"/><path fill="none" stroke="#fff4dd" d="M6 24 16 26 31 11"/>',
+stone:'<path fill="currentColor" d="M4 24 10 12 22 6 34 15 36 26 19 34 7 32Z"/><path fill="#fff" opacity=".34" d="m5 23 6-10 11-6 2 9-12 8Z"/><path fill="#081725" opacity=".32" d="m11 24 13-7 11 8-16 8-11-2Z"/>',
+gem:'<path fill="currentColor" d="M4 17 13 6H27L36 17 20 35Z"/><path fill="#fff" opacity=".48" d="m4 17 9-11 3 11 4 18Z"/><path fill="#092334" opacity=".32" d="m24 17 3-11 9 11-16 18Z"/><path stroke="#fff8d2" fill="none" d="M6 17H34M13 7 16 17 20 33M27 7 24 17 20 33"/>',
+dust:'<path fill="currentColor" d="M3 30 10 24 14 19 22 15 27 22 35 26 37 31 16 34Z"/><path fill="#ffffff" opacity=".38" d="M5 30 15 20 22 16 17 27Z"/><path fill="#ffebba" d="m11 6 1 4 4 1-4 1-1 4-1-4-4-1 4-1zm15-2 2 5 5 2-5 1-2 5-1-5-5-1 5-2Z"/>',
+bottle:'<path fill="#c1d9e8" d="M14 8H26L25 16Q39 28 27 35H13Q1 28 15 16Z"/><path fill="currentColor" d="M13 21H27Q35 33 23 33H16Q6 32 13 21Z"/><path fill="#d09953" d="M14 4H26V10H14Z"/><path stroke="#fff" d="M17 15v4l-3 5"/>',
+paper:'<path fill="#f2cb89" d="M6 5H30L26 34H5Q10 19 6 5Z"/><path fill="#c89251" d="M6 11Q2 6 7 5H32Q36 5 34 11ZM5 28H28Q33 34 26 35H6Q1 34 5 28Z"/><path stroke="#71482f" d="M11 15H24M11 19H20M10 23H22"/><circle fill="#a84031" stroke="#f7ad59" cx="26" cy="24" r="5"/>',
+gear:'<path stroke="currentColor" stroke-width="8" stroke-dasharray="5 4" fill="none" d="M32 20A12 12 0 1 1 8 20A12 12 0 1 1 32 20"/><circle fill="#624b36" stroke="#ffd28c" stroke-width="3" cx="20" cy="20" r="9"/><circle fill="#7dc8c2" cx="20" cy="20" r="4"/>',
+rod:'<path stroke="currentColor" stroke-width="5" d="M7 34 28 12"/><path fill="#ffeea2" d="m29 3 2 6 6 2-6 2-3 7-2-7-6-2 6-2zM11 6l1 4 4 2-4 1-1 4-2-4-4-1 4-2z"/>',
+hammer:'<g transform="rotate(40 20 20)"><path fill="#c98047" d="M17 12H23V37H17Z"/><path fill="#f9da97" d="M5 6H34V17H5Z"/><path fill="currentColor" d="M8 6H30V17H8Z"/><path stroke="#fff6e3" d="M8 8H30M18 23h4m-4 3h4m-4 3h4"/></g>',
+trainer:'<path fill="currentColor" d="M2 32Q4 19 20 19Q36 19 38 32L20 37Z"/><path fill="#ffcf96" d="M12 9H28V17L20 24 12 17Z"/><path fill="#734839" d="M11 16 20 19 29 16 25 24 20 28 15 24Z"/><path fill="#ffdb92" d="M8 11Q20 -4 32 11L30 15 20 11 10 15Z"/><path stroke="#ffe7bc" fill="none" d="m9 23 11 10 11-10"/>',
+pants:'<path fill="currentColor" d="M10 6H30L35 35H24L20 18 16 35H5Z"/><path d="M10 10H30M6 30H16M24 30H34" stroke="#ffe5ae" stroke-width="2"/><path stroke="#ba803c" stroke-width="4" d="M18 10H22"/>',
+belt:'<path d="M4 12Q20 20 36 12V24Q20 32 4 24Z" fill="currentColor" stroke="#efd6a5"/><rect x="13" y="16" width="14" height="12" rx="2" fill="#613f29" stroke="#ffce72" stroke-width="3"/><path d="M20 22H28" stroke="#ffce72" stroke-width="2"/>',
+vest:'<path fill="currentColor" d="M4 11 14 5Q20 14 26 5L36 11 30 21 27 18 30 35H10L13 18 10 21Z"/><path fill="none" d="m13 6 7 12 7-12m-7 12v16m-9-5h18" stroke="#f9ce87" stroke-width="2"/>',
+glove:'<path fill="currentColor" stroke="#ffdfac" d="M9 35V26L3 18Q3 14 7 15L12 20 10 8Q10 4 14 6L17 16 16 5Q18 2 20 5L22 15 23 6Q25 3 27 6V16L30 11Q34 10 33 15L29 26V35Z"/><path d="M9 28H29" stroke="#fbe1a6" stroke-width="3"/>',
+eyes:'<path d="M2 19Q20 3 38 19" fill="none" stroke="currentColor" stroke-width="5"/><g stroke="#ffca7e" stroke-width="3" fill="#52acae"><circle cx="12" cy="22" r="8"/><circle cx="28" cy="22" r="8"/></g><path stroke="#d7ffec" stroke-width="2" d="m9 22 3-3m13 3 3-3"/>',
+bomb:'<path d="M19 18Q17 5 28 8" stroke="#ffcc72" fill="none" stroke-width="2"/><path fill="#f79736" d="m30 1 2 5 6 2-6 1-2 6-1-6-6-1 6-2Z"/><circle fill="#435b6d" stroke="#a9bacc" cx="18" cy="24" r="12"/><path d="M11 22Q13 17 18 17" stroke="white" fill="none" stroke-width="2"/>',
+kit:'<path d="M5 12 24 6 34 25 14 33Z" fill="#7a4930" stroke="#eac88e"/><path d="m7 22 4-16 24 6-5 19Z" fill="currentColor" stroke="#ffdfa1"/><path d="m11 20 3-10 16 5-3 11Z" fill="none" stroke="#ffe7a7" stroke-width="1.5" stroke-dasharray="3 2"/>'
+};
+function drawIcon(name,mentor=false){
+ const key=mentor?'trainer':[
+ [/^(Чертеж|Формула|Выкройка)/,'paper'],[/^Чары|жезл|Субстанция/i,'rod'],[/шкур|кожа$/i,'hide'],[/кит|комплект|накладки/i,'kit'],[/пояс/i,'belt'],[/понож|штаны/i,'pants'],[/жилет|одеяние|плащ|наплеч|сумка/i,'vest'],[/рукавиц|перчат/i,'glove'],[/глаз»|настой|зелье|масло|колба|вода|краска/i,'bottle'],[/очки|линза/i,'eyes'],[/нить/i,'thread'],[/рулон|ткань|материал|паутин/i,'cloth'],[/слиток|дерево|древесина/i,'bar'],[/агат|аквамарин|кристалл|тигровый глаз|лунный|жемчужина|камень теней/i,'gem'],[/камень|точило/i,'stone'],[/молот|рапира|меч|вращатель/i,'hammer'],[/пыль|соль|взрывчатое|плавень|частица/i,'dust'],[/бомба|заряд|динамит/i,'bomb']
+ ].find(([re])=>re.test(name))?.[1]||'gear';
+ const shade=[[/синяя|серебр|рунн|тверд|стальн|лунный|аквамарин|провидения/i,'#8dc6eb'],[/магич|лилов|чародей|иллюз|грубая кожа/i,'#bd99ea'],[/железн|шелк|тонкая нить|грубый камень|белая|хрустальная|соль/i,'#c6cfd9'],[/зелен|мохов|ториев|духа|ловкость/i,'#67c598'],[/тяжел|красн|медный|огнецвет/i,'#ed8460'],[/серый|черн|массив|мифрил/i,'#8596ad']].find(([re])=>re.test(name))?.[1]||'#e4a462';
+ return '<svg class="pic" viewBox="0 0 40 40" aria-hidden="true" style="color:'+shade+'"><rect x=".6" y=".6" height="38.8" width="38.8" rx="8" fill="#243f52" stroke="#8ba1ac"/>'+motifs[key]+'</svg>'
+}
+let mode=read('display','guide');
+// Данные WoW Forever. Положительные ID относятся к предметам, отрицательные — к заклинаниям.
+const whItems={"Тонкая кожа":[2318,"inv_misc_leatherscrap_03",1],
+"Грубая нить":[2320,"inv_fabric_linen_03",1],
+"Средняя шкура":[4232,"inv_misc_pelt_boar_ruin_02",1],
+"Соль":[4289,"inv_misc_dust_02",1],
+"Тонкая нить":[2321,"inv_fabric_wool_02",1],
+"Серая краска":[4340,"inv_drink_10",1],
+"Тяжелая шкура":[4235,"inv_misc_pelt_wolf_ruin_03",1],
+"Толстая кожа":[4234,"inv_misc_leatherscrap_07",1],
+"Шелковая нить":[4291,"inv_fabric_silk_02",1],
+"Плотная кожа":[4304,"inv_misc_leatherscrap_08",1],
+"Грубая кожа":[8170,"inv_misc_leatherscrap_02",1],
+"Толстая чешуя скорпида":[15408,"inv_misc_monsterscales_03",1],
+"Руническая нить":[14341,"spell_shadow_antimagicshell",1],
+"Выкройка: жилет из толстой чешуи скорпида":[15727,"inv_scroll_03",2],
+"Выкройка: поножи из толстой чешуи скорпида":[15748,"inv_scroll_03",2],
+"Черная краска":[2325,"inv_potion_63",1],
+"Выкройка: гибельный кожаный пояс":[15768,"inv_scroll_06",2],
+"Медный жезл":[6217,"inv_misc_flute_01",1],
+"Частица магии":[247786,"inv_elemental_mote_mana",1],
+"Малая магическая субстанция":[10938,"inv_enchant_essencemagicsmall",2],
+"Простая древесина":[4470,"inv_tradeskillitem_01",1],
+"Странная пыль":[10940,"inv_enchant_duststrange",1],
+"Камень теней":[1210,"inv_misc_gem_amethyst_01",2],
+"Пыль духа":[11083,"inv_enchant_dustsoul",1],
+"Золотой жезл":[11128,"inv_staff_10",1],
+"Радужная жемчужина":[5500,"inv_misc_gem_pearl_02",2],
+"Великая астральная субстанция":[11082,"inv_enchant_essenceastrallarge",2],
+"Пыль провидения":[11137,"inv_enchant_dustvision",1],
+"Жезл из истинного серебра":[11144,"inv_staff_11",1],
+"Черная жемчужина":[7971,"inv_misc_gem_pearl_01",2],
+"Великая таинственная субстанция":[11135,"inv_enchant_essencemysticallarge",2],
+"Сонная пыль":[11176,"inv_enchant_dustdream",1],
+"Лиловый лотос":[8831,"inv_misc_herb_17",1],
+"Хрустальная колба":[8925,"inv_potion_86",1],
+"Формула: малое масло маны":[20754,"inv_misc_note_01",1],
+"Пыль иллюзий":[16204,"inv_enchant_dustillusion",1],
+"Огнецвет":[4625,"inv_misc_herb_19",1],
+"Формула: волшебное масло":[20755,"inv_misc_note_01",1],
+"Льняной материал":[2589,"inv_fabric_linen_01",1],
+"Красная краска":[2604,"inv_potion_11",1],
+"Выкройка: красная льняная сумка":[5771,"inv_scroll_03",1],
+"Шелковый материал":[4306,"inv_fabric_silk_01",1],
+"Синяя краска":[6260,"inv_potion_15",1],
+"Магическая ткань":[4338,"inv_fabric_mageweave_01",1],
+"Зелье маны":[3827,"inv_potion_72",1],
+"Рунная ткань":[14047,"inv_fabric_purplefire_01",1],
+"Золотой слиток":[3577,"inv_ingot_03",2],
+"Выкройка: одеяние из яркой ткани":[14478,"inv_scroll_06",2],
+"Выкройка: одеяние из чародейской ткани":[14500,"inv_scroll_06",2],
+"Железношелковая паутина":[14227,"spell_nature_web",1],
+"Выкройка: наплечники из рунной ткани":[14504,"inv_scroll_06",2],
+"Кузнечный молот":[5956,"inv_hammer_20",1],
+"Грубый камень":[2835,"inv_stone_06",1],
+"Серебряный слиток":[2842,"inv_ingot_01",2],
+"Бронзовый слиток":[2841,"inv_ingot_bronze",1],
+"Слабый плавень":[2880,"inv_misc_ammo_gunpowder_02",1],
+"Жесткая кожа":[2319,"inv_misc_leatherscrap_05",1],
+"Железный слиток":[3575,"inv_ingot_iron",1],
+"Зеленая краска":[2605,"inv_potion_12",1],
+"Твердый камень":[7912,"inv_stone_10",1],
+"Мифриловый слиток":[3860,"inv_ingot_06",1],
+"Массивный камень":[12365,"inv_misc_stonetablet_07",1],
+"Аквамарин":[7909,"inv_misc_gem_crystal_02",2],
+"Малый лунный камень":[1705,"inv_misc_gem_crystal_01",2],
+"Моховой агат":[1206,"inv_misc_gem_emerald_02",2],
+"Чертеж: ослепительная мифриловая рапира":[7993,"inv_scroll_06",2],
+"Ториевый слиток":[12359,"inv_ingot_07",1],
+"Зеленый кристалл силы":[11185,"inv_misc_gem_emerald_02",1],
+"Чертеж: ториевые сапоги":[12693,"inv_scroll_06",2],
+"Красный кристалл силы":[11186,"inv_misc_gem_ruby_03",1],
+"Чертеж: ториевые поножи":[12704,"inv_scroll_06",2],
+"Медный слиток":[2840,"inv_ingot_02",1],
+"Необработанный камень":[2836,"inv_stone_09",1],
+"Тигровый глаз":[818,"inv_misc_gem_opal_03",2],
+"Чертеж: ториевое устройство":[16042,"inv_scroll_03",1],
+"Тяжелый камень":[2838,"inv_stone_12",1],
+"Серебряный контакт":[4404,"inv_ingot_04",1],
+"Золотое силовое ядро":[10558,"inv_battery_02",1],
+"Стальной слиток":[3859,"inv_ingot_steel",1],
+"Освежающая ключевая вода":[159,"inv_drink_07",1],
+"Чертеж: большой сефориевый заряд":[4417,"inv_scroll_06",2],
+"Настой «Кошачий глаз»":[10592,"inv_potion_36",1,"Настой \"Кошачий глаз\""],
+"Чертеж: суперочки \"Кошачий глаз\"":[10603,"inv_scroll_06",2],
+"Чертеж: ториевые патроны":[16051,"inv_scroll_06",2],
+"Комплект легкой брони":[2304,"inv_misc_armorkit_17",1,"Накладки из тонкой кожи"],
+"Тисненые кожаные перчатки":[4239,"inv_gauntlets_05",2],
+"Обработанная средняя шкура":[4233,"inv_misc_pelt_bear_02",1],
+"Тонкий кожаный пояс":[4246,"inv_belt_04",2],
+"Темный кожаный пояс":[4249,"inv_belt_03",2],
+"Обработанная тяжелая шкура":[4236,"inv_misc_pelt_wolf_02",1],
+"Плащ жителя холмов":[3719,"inv_misc_cape_07",2],
+"Варварские наплечники":[5964,"inv_shoulder_08",2],
+"Перчатки стража":[5966,"inv_gauntlets_05",2],
+"Ночная головная повязка":[8176,"inv_belt_24",2],
+"Ночные штаны":[8193,"inv_pants_11",2],
+"Тяжелый жилет Скорпида":[15076,"inv_chest_chain_15",2,"Жилет из толстой чешуи скорпида"],
+"Поножи из толстой чешуи скорпида":[15079,"inv_pants_12",2],
+"Гибельный кожаный пояс":[15088,"inv_belt_03",2],
+"Рунный медный жезл":[6218,"inv_staff_goldfeathered_01",1,"Рунический медный жезл"],
+"Чары для наручей: низшая выносливость":[-7418,"spell_holy_greaterheal",-1],
+"Малый магический жезл":[11287,"inv_staff_02",2],
+"Большой магический жезл":[11288,"inv_staff_07",2],
+"Рунный серебряный жезл":[6339,"inv_staff_01",1],
+"Чары для браслетов: малая выносливость":[-13501,"spell_holy_greaterheal",-1],
+"Рунный золотой жезл":[11130,"inv_staff_10",1,"Рунический золотой жезл"],
+"Чары для обуви: малая ловкость":[-13637,"spell_holy_greaterheal",-1],
+"Чары для браслетов: сила III":[-13661,"spell_holy_greaterheal",-1],
+"Рунный жезл истинного серебра":[11145,"inv_staff_11",1,"Рунический жезл из истинного серебра"],
+"Чары для плаща: защита IV":[-13746,"spell_holy_greaterheal",-1],
+"Чары для перчаток: ловкость":[-13815,"spell_holy_greaterheal",-1],
+"Малое масло маны":[20747,"inv_potion_99",1],
+"Волшебное масло":[20750,"inv_potion_104",1],
+"Рулон льняной ткани":[2996,"inv_fabric_linen_02",1],
+"Красная льняная сумка":[5762,"inv_misc_bag_02",1],
+"Рулон шелка":[4305,"inv_fabric_silk_03",1],
+"Лазурный шелковый капюшон":[7048,"inv_helmet_29",2],
+"Маленькая шелковая сумка":[4245,"inv_misc_bag_07",1],
+"Рулон магической ткани":[4339,"inv_fabric_mageweave_03",1],
+"Длинный шелковый плащ":[4326,"inv_misc_cape_02",2],
+"Черные поножи из магической ткани":[9999,"inv_pants_09",2],
+"Рулон рунной ткани":[14048,"inv_fabric_purplefire_02",1],
+"Пояс из рунной ткани":[13856,"inv_belt_15",2],
+"Одеяние из яркой ткани":[14100,"inv_chest_cloth_26",2],
+"Одеяние из чародейской ткани":[14128,"inv_chest_cloth_46",2],
+"Наплечники из рунной ткани":[13867,"inv_shoulder_21",2],
+"Грубое точило":[2862,"inv_stone_sharpeningstone_01",1],
+"Грубый шлифовальный камень":[3470,"inv_stone_grindingstone_01",1],
+"Серебряный жезл":[6338,"inv_staff_01",1],
+"Грубые бронзовые поножи":[2865,"inv_pants_03",2],
+"Бронзовый короткий меч":[2850,"inv_sword_04",2],
+"Зеленые железные наручи":[3835,"inv_bracer_06",2],
+"Твердый шлифовальный камень":[7966,"inv_stone_grindingstone_04",1],
+"Тяжелые мифриловые латные рукавицы":[7919,"inv_gauntlets_27",2],
+"Мифриловый капюшон":[7931,"inv_helmet_35",2],
+"Массивное точило":[12404,"inv_stone_sharpeningstone_05",1],
+"Ослепительная мифриловая рапира":[7944,"inv_sword_30",2],
+"Ториевые сапоги":[12409,"inv_boots_plate_08",2],
+"Ториевые поножи":[12414,"inv_pants_04",2],
+"Грубое взрывчатое вещество":[4357,"inv_misc_dust_01",1],
+"Горсть медных винтов":[4359,"inv_misc_gear_06",1],
+"Тангенциальный вращатель":[6219,"inv_misc_wrench_01",1],
+"Грубая медная бомба":[4360,"inv_misc_bomb_09",1],
+"Низкосортное взрывчатое вещество":[4364,"inv_misc_dust_02",1],
+"Низкосортный динамит":[4365,"inv_misc_bomb_06",1],
+"Очки летающего тигра":[4368,"inv_helmet_47",2],
+"Тяжелое взрывчатое вещество":[4377,"inv_misc_dust_06",1],
+"Большая бронзовая бомба":[4380,"inv_misc_bomb_05",1],
+"Гирокронатом":[4389,"inv_misc_pocketwatch_02",1,"Гирохронатом"],
+"Шлицевой гироинструмент":[10498,"inv_misc_screwdriver_02",1],
+"Твердое взрывчатое вещество":[10505,"inv_misc_powder_black",1],
+"Большой сефориевый заряд":[4398,"inv_misc_urn_01",1],
+"Суперочки «Кошачий глаз»":[10501,"inv_helmet_47",2,"Суперочки \"Кошачий глаз\""],
+"Концентрированное взрывчатое вещество":[15992,"inv_misc_ammo_gunpowder_01",1],
+"Ториевое устройство":[15994,"inv_gizmo_04",1],
+"Ториевые гильзы":[15997,"inv_ammo_bullet_03",2,"Ториевые патроны"],
+"Кожевничество":[-2108,"inv_misc_armorkit_17",-1],
+"Наложение чар":[-7411,"trade_engraving",-1],
+"Портняжное дело":[-3908,"trade_tailoring",-1],
+"Кузнечное дело":[-2018,"trade_blacksmithing",-1],
+"Инженерное дело":[-4036,"trade_engineering",-1]};
+const iconBase='https://wow.zamimg.com/images/wow/icons/large/';
+const iconFile=ref=>iconBase+ref[1]+'.jpg';
+const whPage=ref=>'https://www.wowhead.com/forever/ru/'+(ref[0]>0?'item=':'spell=')+Math.abs(ref[0]);
+function originalIcon(name,slot,backup){
+ const ref=whItems[name];
+ if(!ref)return backup;
+ const key=safe(name);
+ return '<span class="'+slot+' gameIcon q'+ref[2]+'" data-icon="'+key+'" aria-hidden="true">'+backup+'<img alt="" decoding="async" referrerpolicy="no-referrer" src="'+iconFile(ref)+'"></span>'
+}
+function med(i){return originalIcon(guides[i].name,'profession',vectorMed(i))}
+function picture(name,mentor=false){
+ const backup=drawIcon(name,mentor);
+ return mentor?backup:originalIcon(name,'pic',backup)
+}
+function sourceIcon(s){
+ return s&&s!=='='?picture(s.replace(/^[!#]/,'')):''
+}
+function objectName(name){
+ const ref=whItems[name];
+ if(!ref||!ref[3]||ref[3].replace(/"/g,'')===name.replace(/[«»]/g,''))return '';
+ return '<div class="bagname">В сумке — <a href="'+whPage(ref)+'" target="_blank" rel="noopener noreferrer">'+safe(ref[3])+'</a></div>'
+}
+document.addEventListener('error',e=>{
+ const item=e.target;
+ if(item.matches?.('.gameIcon img'))item.remove()
+},true);
+const zoom=document.createElement('div');
+zoom.id='zoomIcon';zoom.hidden=true;zoom.setAttribute('aria-hidden','true');document.body.append(zoom);
+function closeIcon(){zoom.hidden=true}
+document.addEventListener('pointerover',e=>{
+ const el=e.target.closest('.gameIcon');
+ if(!el||e.pointerType!=='mouse'||!el.querySelector('img')?.naturalWidth){closeIcon();return}
+ const key=el.dataset.icon,ref=whItems[key];
+ zoom.innerHTML='<img alt="" referrerpolicy="no-referrer" src="'+iconFile(ref)+'"><div><b>'+safe(ref[3]||key)+'</b><small>WoW Forever · Wowhead</small></div>';
+ zoom.hidden=false;
+ const r=el.getBoundingClientRect();
+ zoom.style.left=Math.max(8,Math.min(innerWidth-zoom.offsetWidth-8,r.left-6))+'px';
+ zoom.style.top=(r.top>=zoom.offsetHeight+12?r.top-zoom.offsetHeight-7:r.bottom+7)+'px'
+});
+document.addEventListener('pointerout',e=>{if(e.target.closest?.('.gameIcon')&&!e.target.closest('.gameIcon').contains(e.relatedTarget))closeIcon()});
+document.addEventListener('scroll',closeIcon,true);document.addEventListener('click',closeIcon,true);window.addEventListener('blur',closeIcon);
+
+function stepTitle(s){
+ if(!s.trainer)return s.title;
+ return s.g===0?'Изучи профессию':s.g===4?'Купи обе формулы':s.g===3?'Открой навык до 300':'Подними предел до '+[75,150,225][s.g];
+}
+function goal(s){
+ return s.trainer?(s.g===4?'У торговца':'До '+[75,150,225,300][s.g]):s.to?'До '+s.to+' навыка':'Ровно '+s.n+' '+times(s.n)
+}
+function miniStep(s,i){
+ const done=state.done[i];
+ return '<button class="peek" data-a="jump" data-v="'+i+'"><span class="seq">'+(done?ico('check',16):String(i+1).padStart(2,'0'))+'</span>'+picture(s.title,s.trainer)+'<span>'+(s.trainer?s.npc:stepTitle(s))+'</span><b>'+(s.trainer?'К тренеру':s.to?'Навык '+s.to:s.n+' '+times(s.n))+'</b>'+ico('next',16)+'</button>'
+}
+function guide(){
+ const i=current(),s=p.steps[i],g=s.g,gr=p.groups[g],who=s.trainer?s: p.steps[gr.first],done=!!state.done[i],all=next()===-1;
+ const later=p.steps.slice(i+1,i+3);
+ const nav='<div class="journey" aria-label="Этапы по навыку">'+p.groups.map((gr,j)=>'<button data-a="jump" data-v="'+gr.first+'" aria-pressed="'+(j===g)+'" class="'+(g===j?'selected':'')+'">'+gr[0]+'–'+(p.groups[j+1]?.[0]||300)+'</button>').join('')+'<button class="mobile bagShortcut" data-a="bag" aria-label="Что купить">'+ico('bag',18)+'</button></div>';
+ if(all&&opened===-1){
+ $('.route').innerHTML=nav+'<section class="box congratulations">'+ico('star',42)+'<h2>Все шаги отмечены</h2><p>Проверь, что навык достиг 300 и очки Наследия начислены.</p><button class="outline" data-a="jump" data-v="'+i+'">Вернуться к последнему шагу</button></section>';return
+ }
+ let title=s.trainer?(s.g===0?'Открой навык до 75':stepTitle(s)):s.title;
+ const last=i===p.steps.length-1,button=last?'Завершить':s.trainer?(s.g===4?'Купил, дальше':'Выучил, дальше'):'Готово, дальше';
+ let body='<div class="titleblock">'+picture(s.title,s.trainer)+'<div><div class="kicker">'+(s.trainer?(s.g===4?'Найди торговца':s.g===0?'Начни здесь':'Найди тренера'):s.to?(s.title.startsWith('Чары')?'Наложи чары':'Изготовь предмет'):'Сделай всю партию')+'</div><h2>'+title+'</h2>'+(s.trainer?'':objectName(s.title))+'</div></div>';
+ if(s.trainer){
+  body+='<div class="address">'+ico('pin',23)+'<div><b>'+s.npc+'</b><span>'+s.city+'</span></div><button class="outline" data-a="coord" data-v="'+i+'" title="Скопировать команду /way">'+s.pos+' '+ico('copy',16)+'</button></div>';
+  if(s.g===0){
+   const list=[['Средний ярус.','Если есть свободные очки Наследия, возьми «Сверхурочную работу» до 5/5.'],['','Возьми медный жезл и частицы магии у продавца рядом.'],['','Заранее найди на аукционе выкройку красной льняной сумки.'],['','Купи кузнечный молот. Встань у наковальни.'],['','Встань у наковальни. Держи кузнечный молот в сумке.']][index];
+   body+='<p class="instruction">'+list[0]+' Выбери у тренера «'+p.name+'» и изучи первый ранг.</p><div class="notice">'+ico('star',17)+list[1]+'</div>'
+  }else body+='<p class="instruction">'+s.note+'</p>';
+ }else{
+ const source=s.source;
+ let obtain=source==='='?'Рецепт уже изучен':source?.startsWith('#')?'Купи у Кании • '+source.slice(1):source?.startsWith('!')?'Изучи чертеж Совика из сумки':source?'Аукцион • '+source:'Выучи рецепт у тренера';
+ body+='<div class="from">'+(sourceIcon(source)||ico('pin',17))+'<span>'+obtain+(!source?' · <b>'+s.npc+'</b> · '+gr[1]+' ('+s.pos+')':'')+'</span></div>';
+ body+='<div class="goals"><div><span>'+(s.to?'Остановись на навыке':'Сколько раз сделать')+'</span><strong>'+(s.to?s.to:s.n+' '+times(s.n))+'</strong></div><div><span>'+(s.to?'Сколько раз сделать':'Что важно')+'</span><b>'+(s.to?'≈ '+s.n+' '+times(s.n):s.n===1?'Сохрани в сумке':'Сохрани всю партию')+'</b></div></div>';
+ if(s.note)body+='<div class="notice">'+ico('star',17)+'<div>'+s.note+'</div></div>';
+ const recipe=s.raw.map(m=>'<div class="need"><div>'+picture(m.name)+'<span>'+m.name+'<small>'+(m.k==='~'?'Из запаса':m.k==='#'?'У торговца':'На аукционе')+'</small></span></div><span>'+m.n+'</span><b>'+m.n*s.n+'</b></div>').join('');
+ body+='<div class="mats"><div class="need legend"><b>Материалы</b><span>За 1 раз</span><span>На '+s.n+' '+times(s.n)+'</span></div>'+recipe+'</div>'
+ }
+ let flag='';
+ for(const n of [150,225,300])if(s.to>=n&&!p.steps.slice(0,i).some(st=>st.to>=n))flag='<div class="notice">'+ico('star',17)+'При навыке '+n+' проверь очко Наследия.</div>';
+ const bar='<div class="missionBar"><span>Шаг <b>'+(i+1)+'</b> из '+p.steps.length+'</span><div class="dots">'+p.steps.map((st,j)=>'<i class="'+(i===j?'live':state.done[j]?'taken':'')+'"></i>').join('')+'</div><span>'+(done?'Выполнено':s.trainer?'Обучение':s.to?'Прокачка':'Заготовка')+'</span></div>';
+ const btm='<div class="btns">'+(i?'<button class="outline" data-a="jump" data-v="'+(i-1)+'">'+ico('back',16)+' Назад</button>':'')+(done?'<button data-a="done" class="mutebtn" data-v="'+i+'">Снять отметку</button>':'')+(done&&!last?'<button class="primary" data-a="jump" data-v="'+(i+1)+'">Дальше '+ico('next',18)+'</button>':!done?'<button data-a="done" data-v="'+i+'" class="primary">'+button+ico('next',18)+'</button>':'<button data-a="focus" class="primary">К пропущенным</button>')+'</div>';
+ const following=later.length?'<div class="queue box"><div class="heading"><b>Дальше</b><button class="mutebtn" data-a="view" data-v="list">Все шаги '+ico('next',16)+'</button></div>'+later.map((st,k)=>miniStep(st,k+i+1)).join('')+'</div>':'';
+ $('.route').innerHTML=nav+'<section class="box mission" id="step'+i+'">'+bar+'<div class="inner">'+body+flag+btm+'</div></section>'+following;
+}
+function modeButtons(){
+ return '<div class="modeBtns"><button data-a="view" data-v="guide" aria-pressed="'+(mode==='guide')+'">'+ico('player',16)+' По шагам</button><button data-a="view" data-v="list" aria-pressed="'+(mode==='list')+'">'+ico('list',16)+' Весь маршрут</button></div>'
+}
+
+function route(){
+ const focusBtn=$('.tools [data-a="focus"]');
+ focusBtn.hidden=mode==='guide'&&(next()===opened||next()===-1);
+ focusBtn.innerHTML=ico('next',16)+(next()>=0?'К шагу '+(next()+1):'Готово');
+ if(mode==="guide"){guide();return}
+ let count=Object.values(state.done).filter(Boolean).length,cur=next(),g=p.steps[current()].g;
+ let t='<div class="pace box"><div class="heading"><h2>Порядок действий</h2><span class="mini">Готово '+count+' из '+p.steps.length+'</span></div><div class="progress"><i style="width:'+100*count/p.steps.length+'%"></i></div><div class="track">'+p.groups.map((group,k)=>'<button data-a="go" data-v="'+group.first+'" class="'+(g===k?'current':p.steps.every((s,i)=>s.g!==k||state.done[i])?'done':'')+'">'+group[0]+'–'+(p.groups[k+1]?.[0]||300)+'</button>').join('')+'</div><div class="mini">Открой рецепт, чтобы увидеть материалы. Зелёная метка — навык, синяя — точное количество.</div></div>';
+ if(cur<0)t+='<div class="finish">Все шаги отмечены. Проверь 300 навыка и очки Наследия.</div>';
+ let level=1;
+ p.steps.forEach((s,i)=>{
+ let isOpen=opened===i;
+ if(s.trainer){
+ if(i)t+='</section>';
+ t+='<section class="trainer box" id="group'+s.g+'"><div class="where"><span class="pin">'+ico('pin',22)+'</span><div><small>'+(s.g?'На навыке '+s.start:'Начни здесь')+' · '+s.city+'</small><h3>'+s.npc+'</h3></div><button class="coord" data-a="coord" data-v="'+i+'" title="Скопировать координаты">'+s.pos+' '+ico('copy',14)+'</button></div>'
+ }
+ let cap=p.groups.length===5&&s.g===4?'Формулы':('До '+[75,150,225,300][s.g]);
+ let title=s.trainer?(s.g===0?'Изучи профессию':s.g===4?'Купи две формулы':s.g===3?'Изучи новый ранг':'Подними предел навыка'):s.title;
+ let target=s.trainer?cap:s.to?'Навык '+s.to:s.n+' '+times(s.n);
+ t+='<div id="step'+i+'" class="entry '+(cur===i?'now ':'')+(isOpen?'expanded ':'')+(state.done[i]?'finished':'')+'"><div class="row"><span class="stepnum">'+String(i+1).padStart(2,'0')+'</span>'+tick(i,state.done[i],'done',title)+'<button data-a="open" data-v="'+i+'" class="step" aria-expanded="'+isOpen+'">'+(s.trainer?'':picture(s.title))+'<span class="name">'+title+(s.note?.startsWith("Оставь")||s.note?.startsWith("Сохрани")?'<small class="keep">Оставь для следующих шагов</small>':'')+'</span><span class="target '+(s.trainer?'rank':!s.to?'fixed':'')+'">'+target+'</span>'+ico('down',17).replace('<svg','<svg class="chev"')+'</button></div>'+(isOpen?'<div class="details">'+details(s,i)+'</div>':'')+'</div>';
+ for(const n of [150,225,300])if(s.to>=n&&level<n)t+='<div class="milestone">'+ico('star',16)+'На '+n+' проверь Наследие · +1 очко за первое достижение</div>';
+ if(s.to)level=s.to;
+ });
+ $('.route').innerHTML=t+'</section>'
+}
+function basket(){
+ const active=p.steps[current()],mats=new Map();
+ function add(m,mult=1){if(m.k==='~')return;let key=m.k+m.name;if(mats.has(key))mats.get(key).n+=m.n*mult;else mats.set(key,{...m,n:m.n*mult})}
+ p.steps.forEach((s,j)=>{
+ if(scope==='single'&&j!==current()||scope==='stage'&&s.g!==active.g)return;
+ s.extra.forEach(m=>add(m));
+ if(s.trainer)return;
+ if(s.source&&s.source!=='='&&s.source[0]!=='!')add(parse(s.source)[0]);
+ s.raw.forEach(m=>add(m,s.n))
+ });
+ return [...mats.values()].sort((a,b)=>Number(!a.name.includes(':'))-Number(!b.name.includes(':')))
+}
+let stock=[],prefix='';
+function shop(){
+ const a=p.steps[current()],g=a.g,group=p.groups[g];
+ prefix=scope+(scope==='all'?'':scope==='stage'?g:current())+'/';
+ stock=basket();
+ let b='<div class="shopping box"><div class="shophead"><div class="heading"><h2 class="buyTitle">'+ico('bag',21)+'Что купить</h2><button data-a="close" class="closebuy" aria-label="Закрыть покупки">'+ico('close')+'</button></div><div class="switch">';
+ for(let [k,name] of [['single','На шаг'],['stage','На этап'],['all','Всё до 300']])b+='<button data-a="scope" data-v="'+k+'" class="'+(scope===k?'on':'')+'" aria-pressed="'+(scope===k)+'">'+name+'</button>';
+ b+='</div><div class="scope"><span>'+(scope==='all'?'Весь маршрут 1–300':scope==='stage'?'Весь этап '+group[0]+'–'+(p.groups[g+1]?.[0]||300):'Шаг '+(current()+1))+'</span><span>Куплено '+stock.filter(m=>state.buys[prefix+m.k+m.name]).length+' / '+stock.length+'</span></div></div><div class="list">';
+ if(scope==='single' && a.raw?.some(m=>m.k==='~'))b+='<p class="mini">Заготовки из запаса указаны в рецепте. Здесь только новые покупки.</p>';
+ if(!stock.length)b+='<p class="mini">Для этого шага материалы покупать не нужно. Проверь запасы и деньги на обучение.</p>';
+ for(let store of ['','#']){
+ let items=stock.filter(m=>m.k===store);if(!items.length)continue;
+ b+='<h3>'+(store?'У торговца':'На аукционе')+'<span>Шт.</span></h3>';
+ for(const m of items){
+ let i=stock.indexOf(m),yes=state.buys[prefix+m.k+m.name];let here=a.raw?.find(raw=>raw.name===m.name&&raw.k===m.k);let use=here&&scope!=='single'&&here.n*a.n<m.n?'<small class="useNow">На этом шаге ≈ '+(here.n*a.n)+'</small>':'';
+ b+='<div class="buy '+(yes?'strike':'')+'">'+tick(i,yes,'buy',m.name)+picture(m.name)+'<button data-a="item" data-v="'+i+'" class="item" title="Скопировать название">'+m.name+use+'</button><b>'+m.n+'</b><button class="tiny" data-a="item" data-v="'+i+'" aria-label="Скопировать '+safe(m.name)+'">'+ico('copy',15)+'</button></div>'
+ }}
+ b+='</div><div class="shopfoot"><button class="mutebtn" data-a="copy">'+ico('copy',16)+' Скопировать список</button></div></div><details class="info"><summary>Как сэкономить</summary><p>'+p.tip+'</p><p>После первого достижения 150, 225 и 300 дают по 1 очку Наследия. После смены профессии очки останутся, а навык и рецепты пропадут.</p><p>Количество примерное. На жёлтых и зелёных рецептах начинай с маленьких партий. Продавай торговцу готовые вещи, кроме заготовок и инструментов.</p></details><details class="info"><summary>Как пользоваться списками</summary><p>«На шаг» показывает закупку для открытой строки, «На этап» — для выбранного диапазона. Заготовки с прошлых шагов отмечены в рецепте. Нажми на название, чтобы скопировать его в поиск аукциона.</p><p>У каждого списка свои отметки. Количество рассчитано с начала выбранного этапа. Сверяй его с остатками в сумке.</p></details>';
+ $('aside').innerHTML=b
+}
+function render(){
+ tabs();
+ $('#main').innerHTML='<div class="overview"><div><h1>'+p.name+' <span>1–300</span></h1><p class="sub">После продажи торговцу <b>≈ '+p.cost+' зол.</b> · Персонаж 35+</p></div><div class="tools">'+modeButtons()+'<button class="outline" data-a="skill">'+ico('locate')+'Мой навык</button><button class="outline" data-a="focus">'+ico('next',17)+'Продолжить</button><button class="primary mobile" data-a="bag">'+ico('bag',16)+'Покупки</button><button class="outline" data-a="reset" title="Сбросить отметки профессии" aria-label="Сбросить отметки">'+ico('reset',16)+'</button></div></div><div class="board"><div class="route"></div><aside aria-label="Список покупок"></aside></div><footer><div><a href="https://www.wow-professions.com/forever/'+p.key+'-trainers" target="_blank" rel="noopener">Учителя</a><a href="https://www.wow-professions.com/forever/'+p.key+'-leveling-guide" target="_blank" rel="noopener">Рецепты</a><a href="https://www.wowauctions.net/ru/leveling/forever-eu/pve-forever-eu/horde/'+p.key+'" target="_blank" rel="noopener">Аукцион EU</a><a href="https://news.blizzard.com/en-us/article/24307383/get-to-know-the-world-of-warcraft-forever-legacy-system" target="_blank" rel="noopener">Наследие</a><a href="https://www.wowhead.com/forever/ru" target="_blank" rel="noopener noreferrer">Иконки Wowhead</a></div><span>Оценка на декабрь 2026 · '+(saved?'Отметки сохраняются в этом браузере':'Нет доступа к хранилищу')+'</span></footer>';
+ route();shop()
+}
+function move(i,scroll=true){
+ opened=i;state.cursor=i;persist();route();shop();if(mode==='guide'){let y=$('.journey').getBoundingClientRect().top;if(y<0||y>innerHeight*.37||$('.mission')?.getBoundingClientRect().bottom>innerHeight-12)$('.journey').scrollIntoView({block:'start'});return}
+ if(scroll&&i>=0){const s=p.steps[i];let el=$(s.trainer?'#group'+s.g:'#step'+i);el.scrollIntoView({block:'start'})}
+}
+async function copy(t){
+ try{await navigator.clipboard.writeText(t);toast('Скопировано')}catch{
+ let box=document.createElement('textarea');box.value=t;box.style.position='fixed';box.style.left='-9999px';document.body.append(box);box.select();let ok=document.execCommand('copy');box.remove();if(ok)toast('Скопировано');else window.prompt('Скопируй текст',t)}
+}
+const modal=$('#modal');
+const skipAfter={'Обработанная тяжелая шкура':145,'Обработанная средняя шкура':96,'Рулон шелка':120,'Рулон рунной ткани':215,'Твердый шлифовальный камень':185,'Тяжелое взрывчатое вещество':145,'Твердое взрывчатое вещество':195,'Низкосортное взрывчатое вещество':95,'Шлицевой гироинструмент':176,'Тангенциальный вращатель':56,'Грубое взрывчатое вещество':40};
+function stepAt(n){
+ const g=p.groups.findLastIndex(gr=>gr[0]<=n),gr=p.groups[g];
+ if(n===gr[0])return gr.first;
+ let result=gr.first+1;
+ for(let j=result;j<p.steps.length && p.steps[j].g===g;j++){
+  const s=p.steps[j];
+  if(s.to>n)break;
+  if(s.to>0)result=j+1;
+  else if((skipAfter[s.title]??301)<=n)result=j+1;
+  else if(s.title.startsWith('Рунный ')&&n>=(s.title.includes('медный')?2:s.title.includes('серебряный')?101:s.title.includes('золотой')?151:201))result=j+1;
+ }
+ return Math.min(result,p.steps.length-1)
+}
+function ask(reset){
+ modal.innerHTML='<form method="dialog"><h2>'+(reset?'Очистить отметки?':'Какой у тебя навык?')+'</h2><p>'+(reset?'Сбросятся только шаги и покупки для профессии «'+p.name+'».':'Введи число от 1 до 300. Покажу ближайший шаг. Текущие отметки сохранятся.')+'</p>'+(reset?'':'<input id="number" type="number" min="1" max="300" required placeholder="Например, 125" autofocus aria-label="Текущий навык">')+'<div class="controls"><button class="primary" type="submit">'+(reset?'Сбросить':'Показать шаг')+'</button><button type="button" class="outline" data-a="cancel">Отмена</button></div></form>';
+ modal.querySelector('form').onsubmit=e=>{e.preventDefault();modal.close();if(reset){state=initial();persist();choose(index)}else{
+ const n=Number($('#number').value);move(stepAt(n));if(n===300)toast('Проверь третье очко Наследия')
+ }};
+ modal.showModal()
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('showbuy')});
+document.addEventListener('click',e=>{
+ if(e.target===$('aside'))document.body.classList.remove('showbuy');
+ const el=e.target.closest('[data-a]');if(!el)return;let v=el.dataset.v,i=Number(v);
+ switch(el.dataset.a){
+ case 'tab':if(index===i)return;location.hash=guides[i].key;break;
+ case 'view':{
+ mode=v;write('display',mode);if(opened<0&&next()>=0)opened=next();render();
+ if(mode==='list'&&opened>0)move(opened);
+ else if(window.scrollY>170)document.querySelector('.overview').scrollIntoView({block:'start'});break
+ }
+ case 'jump':case 'go':move(i);break;
+ case 'open':{
+ let y=el.getBoundingClientRect().top;move(i===opened?-1:i,false);
+ let now=$('#step'+i+' .step').getBoundingClientRect().top;
+ if(now<0||now>innerHeight-65)window.scrollBy({top:now-y,behavior:'instant'});break
+ }
+ case 'focus':move(next());if(next()<0)toast('Все шаги отмечены');else if(mode==='guide')$('.journey').scrollIntoView();break;
+ case 'done':{
+ const val=!state.done[i];state.done[i]=val;persist();tabs();
+ let target=val?p.steps.findIndex((s,j)=>j>i&&!state.done[j]):i;
+ if(target===-1)target=i===p.steps.length-1&&val&&next()!==-1?i:next();
+ const from=opened===i;move(from?target:opened,false);
+ if(mode==='list'&&from&&target!==-1){
+ let t=p.steps[target];const a=$(t.trainer?'#group'+t.g:'#step'+target);
+ const r=a.getBoundingClientRect();if(r.bottom>innerHeight-30||r.top<0)a.scrollIntoView({block:'start'})
+ }break}
+ case 'item':copy(stock[i].name);break;
+ case 'coord':copy('/way '+p.steps[i].pos.replace(', ',' ')+' '+p.steps[i].npc);break;
+ case 'buy':{
+ let k=prefix+stock[i].k+stock[i].name,top=$('.list').scrollTop;state.buys[k]=!state.buys[k];persist();shop();$('.list').scrollTop=top;break}
+ case 'copy':copy(stock.map(m=>m.name+' × '+m.n).join('\n'));break;
+ case 'one':scope='single';shop();if(innerWidth<=940)document.body.classList.add('showbuy');else toast('Справа покупки для этого шага');break;
+ case 'scope':scope=v;shop();break;
+ case 'bag':document.body.classList.add('showbuy');break;
+ case 'close':document.body.classList.remove('showbuy');break;
+ case 'skill':ask(false);break;
+ case 'reset':ask(true);break;
+ case 'cancel':modal.close();break;
+ }
+});
+addEventListener('hashchange',()=>choose(Math.max(0,guides.findIndex(x=>x.key===location.hash.slice(1)))));
+choose(index);
+</script></body></html>
